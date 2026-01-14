@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 200px;
+      padding: 10px;
+      font-family: sans-serif;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.9em;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Manga Sonsuz Mod</h3>
+  <div class="toggle-container">
+    <label for="toggle">Aktif:</label>
+    <input type="checkbox" id="toggle" checked>
+  </div>
+  <button id="bulkLoad" style="
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+  ">📚 +10 Bölüm Yükle</button>
+  <div class="status" id="status">Hazır</div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
