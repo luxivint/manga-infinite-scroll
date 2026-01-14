@@ -4,44 +4,326 @@
 <head>
   <meta charset="utf-8">
   <style>
-    body {
-      width: 200px;
-      padding: 10px;
-      font-family: sans-serif;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .toggle-container {
+    body {
+      width: 320px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f59e0b;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      background: #1a1a1a;
+      border-radius: 0;
+    }
+
+    .header {
+      background: #f59e0b;
+      padding: 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+      }
+    }
+
+    .header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header .subtitle {
+      font-size: 12px;
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .feature-card {
+      background: #2d2d2d;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid #404040;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+    }
+
+    .feature-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 10px;
     }
 
-    .status {
-      margin-top: 10px;
-      font-size: 0.9em;
-      color: #666;
+    .feature-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f5f5f5;
+    }
+
+    .feature-icon {
+      font-size: 18px;
+    }
+
+    /* Modern Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked+.slider {
+      background: #f59e0b;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(24px);
+    }
+
+    .bulk-load-btn {
+      width: 100%;
+      padding: 14px;
+      background: #f59e0b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bulk-load-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .bulk-load-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .bulk-load-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.5);
+    }
+
+    .bulk-load-btn:active {
+      transform: translateY(0);
+    }
+
+    .bulk-load-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-bar {
+      background: #2d2d2d;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #a0a0a0;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .stat-card {
+      background: #2d2d2d;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid #404040;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f59e0b;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #a0a0a0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .feature-description {
+      font-size: 12px;
+      color: #a0a0a0;
+      line-height: 1.4;
     }
   </style>
 </head>
 
 <body>
-  <h3>Manga Sonsuz Mod</h3>
-  <div class="toggle-container">
-    <label for="toggle">Aktif:</label>
-    <input type="checkbox" id="toggle" checked>
+  <div class="container">
+    <div class="header">
+      <h2>♾️ Manga Infinite Scroll</h2>
+      <div class="subtitle">Smart & Seamless Reading</div>
+    </div>
+
+    <div class="content">
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value" id="loadedCount">0</div>
+          <div class="stat-label">Loaded</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Auto-Scroll</div>
+        </div>
+      </div>
+
+      <!-- Auto Scroll Feature -->
+      <div class="feature-card">
+        <div class="feature-header">
+          <div class="feature-title">
+            <span>Infinite Scroll</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="feature-description">
+          Automatically loads next chapter as you scroll
+        </div>
+      </div>
+
+      <!-- Bulk Load Button -->
+      <button id="bulkLoad" class="bulk-load-btn">
+        <span style="position: relative; z-index: 1;">Load +10 Chapters</span>
+      </button>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <div class="status-indicator"></div>
+        <span id="status">Ready to read</span>
+      </div>
+    </div>
   </div>
-  <button id="bulkLoad" style="
-    width: 100%;
-    margin-top: 15px;
-    padding: 10px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-  ">📚 +10 Bölüm Yükle</button>
-  <div class="status" id="status">Hazır</div>
+
   <script src="popup.js"></script>
 </body>
 
